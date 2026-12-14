@@ -493,6 +493,20 @@ body.in-deck{overflow:hidden}
 #deck .blobs i:nth-child(2){width:620px;height:620px;right:240px;bottom:-280px;background:#BDEBFF}
 #deck .blobs i:nth-child(3){width:520px;height:520px;left:-160px;bottom:-200px;background:#FFC9DD}
 #deck .marq{z-index:1}
+/* ---- Slide mở đầu: lời chào + thông tin giáo viên ---- */
+#deck .slide.greet .ttl{top:170px;bottom:290px;gap:30px}
+#deck .greet h1.t{font-size:88px;line-height:1.16;max-width:1500px}
+#deck .t .hl{color:var(--acc)}
+#deck .by{position:absolute;left:100px;right:100px;bottom:112px;z-index:3;display:flex;align-items:stretch;gap:0;width:max-content;max-width:calc(100% - 200px);background:rgba(255,255,255,.78);border:2px solid var(--line);border-left:8px solid var(--acc);border-radius:20px;box-shadow:0 18px 40px -22px rgba(23,50,77,.35);backdrop-filter:blur(4px)}
+#deck .by>div{padding:.55em 1.4em}
+#deck .by>div+div{border-left:2px dashed var(--line)}
+#deck .by small{display:block;font-weight:800;font-size:.42em;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+#deck .by strong{display:block;font-weight:800;font-size:.86em;line-height:1.3;color:var(--fg)}
+#deck .pm .slide.greet .ttl{top:200px;bottom:520px}
+#deck .pm .greet h1.t{font-size:64px}
+#deck .pm .by{left:56px;right:56px;bottom:170px;width:auto;max-width:none;flex-direction:column}
+#deck .pm .by>div+div{border-left:0;border-top:2px dashed var(--line)}
+
 /* Mỗi ví dụ một slide + đáp án bấm để hiện */
 #deck .slide.ex .body.cols{left:64px;right:64px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
 #deck .slide.ex.rev .body.cols{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
@@ -984,6 +998,22 @@ body.in-deck{overflow:hidden}
 <div class="dwrap" id="dwrap">
 <div class="dstage lav" id="dstage">
 
+  <!-- Slide chào mừng -->
+  <section class="slide lav greet" data-label="Kính chào" data-sub="Sinh hoạt chuyên môn cụm · Môn Toán" data-title="Chào mừng quý thầy cô" aria-label="Kính chào">
+    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="marq" aria-hidden="true">KÍNH CHÀO ✦ MÔN TOÁN ✦ KÍNH CHÀO ✦ MÔN TOÁN ✦ KÍNH CHÀO ✦ MÔN TOÁN ✦ KÍNH CHÀO ✦ MÔN TOÁN ✦ </div>
+    <div class="ttl">
+      <span class="eyebrow rv" style="--d:.15s">Kính chào</span>
+      <h1 class="t" data-split>Chào mừng quý thầy cô về dự <span class="hl">sinh</span> <span class="hl">hoạt</span> <span class="hl">chuyên</span> <span class="hl">môn</span> <span class="hl">cụm</span></h1>
+      <i class="tline"></i>
+      <p class="tsub rv" style="--d:1.6s;margin:0">Môn Toán</p>
+    </div>
+    <div class="by rv" style="--d:2.1s">
+      <div><small>Giáo viên thực hiện</small><strong>Nguyễn Thị Quỳnh Nga</strong></div>
+      <div><small>Đơn vị công tác</small><strong>Trường THPT Đoan Hùng</strong></div>
+    </div>
+  </section>
+
   <!-- Trang mở đầu -->
   <section class="slide lav" data-label="Mở đầu" data-sub="Tiết 19" data-title="Biểu thức tọa độ của các phép toán vectơ" aria-label="Tiêu đề bài">
     <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1088,7 +1118,7 @@ body.in-deck{overflow:hidden}
 
   <div class="corner"></div><div class="pline" id="dpl"></div><div class="hazard"></div>
   <footer class="foot">
-    <div class="fl" id="dfl">Tiết 19 | Mở đầu</div>
+    <div class="fl" id="dfl"><b>Kính chào</b></div>
     <div class="fr">
       <button class="db" id="dprev" type="button" aria-label="Slide trước">←</button>
       <button class="db" id="dnext" type="button" aria-label="Slide sau">→</button>
@@ -1889,7 +1919,7 @@ window.OXQR={leave:stopScan,enter:applyMode};
     stage.classList.remove('lav','sky','space');stage.classList.add(p.theme);deck.style.background=BG[p.theme];
     prev.disabled=cur===0;next.disabled=cur===N-1;
     pl.style.width=((cur+1)/N*100)+'%';
-    fl.innerHTML='';var a=document.createElement('b');a.textContent='Tiết 19';var sp=document.createElement('span');sp.textContent='  |  '+p.label;fl.appendChild(a);fl.appendChild(sp);
+    fl.innerHTML='';if(p.el&&p.el.classList.contains('greet')){var g=document.createElement('b');g.textContent=p.label;fl.appendChild(g);}else{var a=document.createElement('b');a.textContent='Tiết 19';var sp=document.createElement('span');sp.textContent='  |  '+p.label;fl.appendChild(a);fl.appendChild(sp);}
   }
   function qrHash(){return location.pathname+location.search;}
   function setHash(){try{history.replaceState(null,'',location.pathname+location.search+'#trang-'+(cur+1));}catch(e){location.hash='trang-'+(cur+1);}}
