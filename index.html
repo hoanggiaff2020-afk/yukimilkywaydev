@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tiết 19 · Bản đồ kiến thức Oxyz</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500;1,700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 :root{
@@ -754,7 +754,7 @@ body.in-deck{overflow:hidden}
 #deck .slide.ex .qlist{font-size:1.06em;line-height:1.65;}
 #deck .slide.ex .drow{grid-template-columns:minmax(0,1fr);}
 #deck .slide.ex .drow>.no{display:block;font-family:var(--serif);font-weight:800;font-size:1.25em;color:var(--acc);padding:0 0 .25em;}
-#deck .title-center .eyebrow{font-size:1.1em;letter-spacing:.24em;}
+#deck .title-center .eyebrow{font-size:1.7em;line-height:1.25;letter-spacing:.24em;font-weight:800;}
 #deck .slide.ex .rows{margin-top:.35em;}
 #deck .slide.ex .qs{font-size:1.08em;}
 /* Ví dụ 2 và 3: câu hỏi ở trái, đáp án chuyển sang cột phải khi bấm. */
@@ -775,6 +775,24 @@ body.in-deck{overflow:hidden}
 #deck .slide.side-answer .ansbox.open .anscont{max-height:60vh;overflow:auto;pointer-events:auto;}
 #deck .slide.side-answer .ansin{padding-left:1em;border-left:4px solid var(--acc);}
 #deck .slide.side-answer .ansin>:first-child{margin-top:0;}
+/* Đáp án hiển thị toàn chiều rộng, không che câu hỏi hoặc tràn khỏi slide */
+#deck .slide.side-answer .rc{padding-right:0;min-height:0;}
+#deck .slide.side-answer .anscont{
+  position:static;inset:auto;width:100%;max-height:none;overflow:visible;
+  margin-top:.65em;pointer-events:auto;
+}
+#deck .slide.side-answer .ansin{
+  min-width:0;padding:.65em 1em;border-left:4px solid var(--acc);
+  border-radius:0 14px 14px 0;background:var(--card);
+}
+#deck .slide.side-answer .ansin .given{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;
+  gap:.3em .55em;min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+#deck .slide.side-answer .ansin .given>span{
+  min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+}
+#deck .slide.side-answer .ansin .pt{white-space:normal;overflow-wrap:anywhere;}
 /* Câu hỏi căn trái */
 #deck .slide.side-answer .given,#deck .slide.side-answer .qs{justify-content:flex-start;}
 #deck .slide.side-answer .qlist{align-items:flex-start;}
@@ -1228,10 +1246,20 @@ body.in-deck{overflow:hidden}
               <li><b>a)</b><span>Tính khoảng cách giữa hai điểm <span class="m"><i>A</i></span> và <span class="m"><i>B</i></span>.</span></li>
               <li><b>b)</b><span>Tính tọa độ trung điểm <span class="m"><i>I</i></span> của đoạn thẳng <span class="m"><i>AB</i></span>.</span></li>
             </ul>
-          <div class="ansbox"><button type="button" class="ansbtn" aria-expanded="false"><span class="alb">Đáp án</span><span class="ahn">bấm để hiện</span></button><div class="anscont"><div class="ansin"><div class="given"><span><b class="ab">a)</b><i>AB</i> = <span class="sq"><span class="sqc">(3 − 0)² + (−1 − 1)² + (1 + 2)²</span></span> = <b class="pt"><span class="sq"><span class="sqc">22</span></span></b></span></div><div class="given"><span><b class="ab">b)</b><i>I</i>((0 + 3)/2 ; (1 − 1)/2 ; (−2 + 1)/2) = <b class="pt"><i>I</i>(3/2 ; 0 ; −1/2)</b></span></div></div></div></div>
+          <div class="ansbox"><button type="button" class="ansbtn" aria-expanded="false"><span class="alb">Đáp án</span><span class="ahn">bấm để hiện</span></button><div class="anscont"><div class="ansin"><div class="given"><span><b class="ab">a)</b><i>AB</i> = <span class="sq"><span class="sqc">(3 − 0)² + (−1 − 1)² + (1 + 2)²</span></span> = <b class="pt"><span class="sq"><span class="sqc">22</span></span></b></span></div><div class="given"><span><b class="ab">b)</b>Tọa độ trung điểm là <b class="pt"><i>I</i>(1,5; 0; −0,5)</b>.</span></div></div></div></div>
         </div></div></div>
       </div>
       
+    </div>
+  </section>
+
+  <!-- Slide chuyển tiếp Dạng 3 -->
+  <section class="slide sky title-center" data-label="Dạng 3" data-sub="Vận dụng thực tiễn" data-title="Vận dụng biểu thức tọa độ của các phép toán véc tơ" aria-label="Dạng 3 · Vận dụng thực tiễn">
+    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="ttl">
+      <span class="eyebrow rv" style="--d:.15s">Dạng 3</span>
+      <h1 class="t" data-split>Vận dụng biểu thức tọa độ của các phép toán véc tơ <span class="brk"></span> giải quyết vấn đề liên quan thực tiễn</h1>
+      <i class="tline"></i>
     </div>
   </section>
 
@@ -1244,14 +1272,16 @@ body.in-deck{overflow:hidden}
   </section>
 
   <!-- Cảm ơn -->
-  <section class="slide lav thx" data-label="Cảm ơn" data-sub="Kết thúc" data-title="Cảm ơn đã lắng nghe" aria-label="Cảm ơn">
+  <section class="slide lav thx" data-label="Cảm ơn" data-sub="Kết thúc" data-title="Cảm ơn các kỹ sư 12A3" aria-label="Cảm ơn các kỹ sư 12A3">
     <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="marq" aria-hidden="true">CẢM ƠN ✦ TIẾT 19 ✦ OXYZ ✦ CẢM ƠN ✦ TIẾT 19 ✦ OXYZ ✦ CẢM ƠN ✦ TIẾT 19 ✦ OXYZ ✦ CẢM ƠN ✦ TIẾT 19 ✦ OXYZ ✦ </div>
-    <div class="ttl">
-      <span class="eyebrow rv" style="--d:.2s">Tiết 19 · Kết thúc</span>
-      <h1 class="t" data-split>Cảm ơn</h1>
-      <i class="tline"></i>
-      <p class="tsub rv" style="--d:1.6s;margin:0">Cảm ơn thầy cô và các bạn đã lắng nghe</p>
+    <div class="ttl" style="left:8%;right:8%;top:19%;bottom:17%;align-items:center;text-align:center;justify-content:center;gap:30px">
+      <span class="eyebrow rv" style="--d:.2s;font-size:1.05em">Tiết 19 · Kết thúc</span>
+      <h1 class="t rv" style="font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,5.2vw,76px);line-height:1.2;font-weight:700;font-style:italic;text-transform:uppercase;max-width:1400px;text-align:center;--d:.45s">CẢM ƠN CÁC KỸ SƯ 12A3 NHÉ!</h1>
+      <i class="tline" style="width:min(560px,55vw);transform-origin:center"></i>
+      <div class="rv" style="--d:1.2s;width:100%;max-width:1250px;margin:0 auto;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:clamp(24px,2.45vw,36px);line-height:1.5;color:var(--fg);font-weight:400;text-align:center;letter-spacing:normal;word-spacing:normal;font-kerning:normal;font-feature-settings:normal">
+        <em style="font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:400;font-style:italic;letter-spacing:normal;word-spacing:normal">“Toán học không chỉ nằm trên trang giấy — nó giúp chúng ta thiết kế và tối ưu hóa không gian sống mỗi ngày.”</em>
+      </div>
     </div>
   </section>
 
@@ -2082,7 +2112,7 @@ window.OXQR={leave:stopScan,enter:applyMode};
     stage.classList.remove('lav','sky','space');stage.classList.add(p.theme);deck.style.background=BG[p.theme];
     prev.disabled=cur===0;next.disabled=cur===N-1;
     pl.style.width=((cur+1)/N*100)+'%';
-    fl.innerHTML='';if(p.el&&p.el.classList.contains('greet')){}else{var a=document.createElement('b');a.textContent='Tiết 19';var sp=document.createElement('span');sp.textContent='  |  '+p.label;fl.appendChild(a);fl.appendChild(sp);}
+    fl.innerHTML='';fl.style.display=(p.el&&p.el.classList.contains('thx'))?'none':'';if(!(p.el&&p.el.classList.contains('greet'))&&!(p.el&&p.el.classList.contains('thx'))){var a=document.createElement('b');a.textContent='Tiết 19';var sp=document.createElement('span');sp.textContent='  |  '+p.label;fl.appendChild(a);fl.appendChild(sp);}
   }
   function qrHash(){return location.pathname+location.search;}
   function setHash(){try{history.replaceState(null,'',location.pathname+location.search+'#trang-'+(cur+1));}catch(e){location.hash='trang-'+(cur+1);}}
