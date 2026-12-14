@@ -1,0 +1,30 @@
+// KHỞI ĐỘNG - BẢN ĐỒ KIẾN THỨC (Oxyz)
+// Quy tắc: mỗi câu bắt đầu bằng "Câu N:". Dòng "Đáp án:" là đáp án của câu đó.
+// Công thức đặt trong $...$ hoặc $$...$$. Dòng bắt đầu bằng // là ghi chú, sẽ bị bỏ qua.
+
+Câu 1: Trong không gian $Oxyz$, cho hai vectơ $\vec a=(x;y;z)$ và $\vec b=(x';y';z')$.
+Phép cộng hai vectơ: $\vec a+\vec b=\ldots\ldots\ldots\ldots$
+Đáp án: $\vec a+\vec b=(x+x';\ y+y';\ z+z')$
+
+Câu 2: Trong không gian $Oxyz$, cho hai vectơ $\vec a=(x;y;z)$ và $\vec b=(x';y';z')$.
+Phép trừ hai vectơ: $\vec a-\vec b=\ldots\ldots\ldots\ldots$
+Đáp án: $\vec a-\vec b=(x-x';\ y-y';\ z-z')$
+
+Câu 3: Trong không gian $Oxyz$, cho vectơ $\vec a=(x;y;z)$ và số thực $k$.
+Phép nhân một số với một vectơ: $k\vec a=\ldots\ldots\ldots\ldots$
+Đáp án: $k\vec a=(kx;\ ky;\ kz)$
+
+Câu 4: Trong không gian $Oxyz$, cho hai vectơ $\vec a=(x;y;z)$ và $\vec b=(x';y';z')$.
+Tích vô hướng của hai vectơ: $\vec a\cdot\vec b=\ldots\ldots\ldots\ldots$
+Đáp án: $\vec a\cdot\vec b=xx'+yy'+zz'$
+
+Câu 5: Trong không gian $Oxyz$, cho vectơ $\vec a=(x;y;z)$.
+Độ dài của vectơ $\vec a$ là: $|\vec a|=\ldots\ldots\ldots\ldots$
+Đáp án: $|\vec a|=\sqrt{x^2+y^2+z^2}$
+
+Câu 6: Trong không gian $Oxyz$, cho hai điểm $A(x_A;y_A;z_A)$ và $B(x_B;y_B;z_B)$.
+Khoảng cách giữa hai điểm $A$ và $B$ là: $AB=\ldots\ldots\ldots\ldots$
+Đáp án: $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}$
+
+Câu 7: Hai vectơ cùng phương: vectơ $\vec a=(x;y;z)$ cùng phương với vectơ $\vec b=(x';y';z')\neq\vec 0$ khi và chỉ khi tồn tại số thực $k$ sao cho $\ldots\ldots\ldots\ldots$
+Đáp án: $\vec a=k\vec b$, tức là $x=kx'$; $y=ky'$; $z=kz'$
